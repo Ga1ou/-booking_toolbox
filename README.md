@@ -164,15 +164,18 @@ python -m unittest discover -s tests -v
 
 實際驗證過的：
 
-- `python -m unittest discover -s tests` 在 Windows 上 25 個測試都通過。
+- GitHub 的雲端 Mac（Xcode 26.6）編譯通過，並在 iPhone 模擬器上跑完兩組測試，都通過：`BookingToolboxTests` 9 個、`BookingToolboxUITests` 5 個。
+- UI 測試做的事：打開 app，首頁有三個工具；每個工具都點進去，按「下一步」看到小抄，再按「上一步」回到第一步。小抄只有網頁自己的程式能顯示，所以這代表放在 app 裡的網頁有載入，程式也有執行。
+- `python -m unittest discover -s tests` 的 25 個測試在 Windows 和 GitHub 上都通過。
 - 放進 app 的三個網頁，本身在各自的 repo 用手機大小的瀏覽器畫面點過（見各 repo 的 README）。
 
 還沒驗證的：
 
-- app 還沒有在 Mac 上編譯過。專案檔和程式是在 Windows 上寫的，這台電腦不能編譯 iPhone app。第一次編譯交給 GitHub 的 Mac。
 - 還沒有在真的 iPhone 上裝過。上面的安裝步驟是照 Apple 的文件寫的。
-- 7 天到期後重裝，選過的條件會不會留著，還沒試過。
+- 比 Xcode 26 舊的版本還沒有編譯結果。GitHub 上 Xcode 16.4 那台 Mac 沒有它能用的 iPhone 模擬器。
+- 「訂票頁交給 Safari 打開」只測了規則，模擬器上沒有真的按，因為不想讓自動測試去連訂票網站。
 - 在 app 裡按「複製」、撥電話、用 LINE 打開連結，還沒在真的 iPhone 上試過。
+- 7 天到期後重裝，選過的條件會不會留著，還沒試過。
 
 已知限制：
 

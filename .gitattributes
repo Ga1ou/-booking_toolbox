@@ -4,4 +4,6 @@
 
 # The copied pages must stay byte for byte what tools/sync_web.py wrote,
 # or the checksums in BookingToolbox/Web/SOURCES.json stop matching.
-BookingToolbox/Web/** -text
+# They are copies from other repositories, so GitHub leaves them out when it
+# works out which languages this repository is written in.
+BookingToolbox/Web/** -text linguist-vendored
