@@ -2,7 +2,8 @@
 # The tests open the app, tap each tool and press the buttons on its page
 # (BookingToolboxUITests), and check the rules about links (BookingToolboxTests).
 # Two Macs: macos-15 is a fixed version, macos-latest moves on when GitHub does,
-# so the app is tried with an older and a newer Xcode.
+# so the app is tried with an older and a newer Xcode. A Mac whose Xcode has no
+# iPhone simulator it can use only compiles the app and its tests, and says so.
 #
 # The first time, a second job copies the pictures the tests took into docs/screens,
 # so the README can show the app. Delete that folder to have them taken again.
@@ -37,6 +38,8 @@ jobs:
 
       - name: Pick an iPhone simulator
         id: pick
+        env:
+          MAC: ${{ matrix.mac }}
         run: |
           xcodebuild -version
           list="$RUNNER_TEMP/destinations.txt"
@@ -48,17 +51,29 @@ jobs:
             sleep 20
           done
           cat "$list"
-          if [ -z "$simulator" ]; then
-            echo "::error::No iPhone simulator to test on. xcodebuild said: $(grep -v '^[[:space:]]*$' "$list" | tail -n 4 | tr '\n' ' ')"
-            exit 1
-          fi
           echo "simulator=$simulator" >> "$GITHUB_OUTPUT"
+          if [ -z "$simulator" ]; then
+            have=$(xcrun simctl list runtimes | grep -i "^iOS" | sed 's/ (.*//' | tr '\n' ',' || true)
+            echo "::warning title=$MAC::This Xcode has no iPhone simulator it can use, so this Mac only compiles. Simulator systems installed: ${have:-none}"
+            exit 0
+          fi
           xcrun simctl boot "$simulator" || true
           xcrun simctl bootstatus "$simulator" -b
           # The same clock and a full battery in every picture.
           xcrun simctl status_bar "$simulator" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 
+      - name: Only compile the app and its tests
+        if: steps.pick.outputs.simulator == ''
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project BookingToolbox.xcodeproj \
+            -scheme BookingToolbox \
+            -destination "generic/platform=iOS Simulator" \
+            | tee "$RUNNER_TEMP/xcodebuild.log"
+
       - name: Build the app and run its tests
+        if: steps.pick.outputs.simulator != ''
         env:
           SIMULATOR: ${{ steps.pick.outputs.simulator }}
           # xcodebuild hands this to the tests as SCREENSHOT_FOLDER.
@@ -86,7 +101,11 @@ jobs:
           tests="no test results"
           if [ -f "$log" ]; then
             found=$(grep -A1 "Test Suite 'All tests'" "$log" | grep "Executed" | sed 's/^[[:space:]]*//' | tr '\n' ' ' || true)
-            if [ -n "$found" ]; then tests="$found"; fi
+            if [ -n "$found" ]; then
+              tests="$found"
+            elif grep -q "\*\* TEST BUILD SUCCEEDED \*\*" "$log"; then
+              tests="compiled, tests not run (no simulator) "
+            fi
           fi
           pictures=$( (find "$RUNNER_TEMP/screens" -name '*.png' 2>/dev/null || true) | wc -l | tr -d ' ')
           echo "::notice title=$MAC::$xcode| $tests| pictures: $pictures"
@@ -129,8 +148,8 @@ jobs:
         if: always()
         with:
           name: pictures-${{ matrix.mac }}
-          path: ${{ runner.temp }}/screens
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/screens/*.png
+          if-no-files-found: ignore
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
@@ -160,15 +179,21 @@ jobs:
             echo "have=no" >> "$GITHUB_OUTPUT"
           fi
 
+      # From whichever Mac ran the tests. With two sets, one replaces the other: same names.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: steps.have.outputs.have == 'no'
         with:
-          name: pictures-macos-15
+          pattern: pictures-*
+          merge-multiple: true
           path: ${{ runner.temp }}/pictures
 
       - name: Commit them
         if: steps.have.outputs.have == 'no'
         run: |
+          if ! ls "$RUNNER_TEMP"/pictures/*.png > /dev/null 2>&1; then
+            echo "::warning::The tests took no pictures this time, so docs/screens stays empty."
+            exit 0
+          fi
           mkdir -p docs/screens
           cp "$RUNNER_TEMP"/pictures/*.png docs/screens/
           git config user.name "github-actions[bot]"
