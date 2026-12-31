@@ -2,8 +2,9 @@
 # The tests open the app, tap each tool and press the buttons on its page
 # (BookingToolboxUITests), and check the rules about links (BookingToolboxTests).
 # Two Macs: macos-15 is a fixed version, macos-latest moves on when GitHub does,
-# so the app is tried with an older and a newer Xcode. A Mac whose Xcode has no
-# iPhone simulator it can use only compiles the app and its tests, and says so.
+# so the app is tried with an older and a newer Xcode, each on the iOS it builds for.
+# A Mac whose Xcode has no iPhone simulator it can use only compiles the app and its
+# tests, and says so.
 #
 # The first time, a second job copies the pictures the tests took into docs/screens,
 # so the README can show the app. Delete that folder to have them taken again.
@@ -42,41 +43,40 @@ jobs:
           MAC: ${{ matrix.mac }}
         run: |
           xcodebuild -version
+          # The iOS this Xcode builds for, such as 18.5. The simulator is picked on that iOS,
+          # not on a newer one that belongs to another Xcode on the same Mac.
+          sdk=$(xcodebuild -version -sdk iphonesimulator SDKVersion 2>/dev/null || true)
           list="$RUNNER_TEMP/destinations.txt"
           pick() {
             xcodebuild -project BookingToolbox.xcodeproj -scheme BookingToolbox -showdestinations > "$list" 2>&1 || true
-            python3 tools/pick_simulator.py < "$list" || true
+            python3 tools/pick_simulator.py --sdk "$sdk" < "$list" || true
           }
-          note() {
-            echo "::notice title=$MAC $1::$(printf '%s' "$2" | tr '\n' '|' | cut -c1-900)"
-          }
+          # On GitHub's macos-15 Mac, Xcode 16.4 listed no simulator in its first minute
+          # although they were installed, and listed all of them once simctl had been used.
+          # So simctl is used once first.
+          xcrun simctl list devices available > /dev/null 2>&1 || true
           simulator=""
+          how=""
           for attempt in 1 2 3; do
             simulator=$(pick)
+            how="listed, try $attempt"
             if [ -n "$simulator" ]; then break; fi
             sleep 20
           done
-          cat "$list"
           if [ -z "$simulator" ]; then
-            # Find out why, where it can be read without the log, then try making a simulator
-            # on the iOS this Xcode was built for.
-            sdk=$(xcodebuild -version -sdk iphonesimulator SDKVersion 2>/dev/null || true)
-            note "destinations" "$(grep -v '^[[:space:]]*$' "$list" | tail -n 12)"
-            note "runtimes" "$(xcrun simctl list runtimes 2>&1 | grep -i ios)"
-            note "devices" "$(xcrun simctl list devices available 2>&1 | grep -E '^-- |iPhone' | cut -c1-48 | head -n 40)"
-            note "sdk" "$sdk | $(xcode-select -p) | $(ls /Applications | grep -i xcode | tr '\n' ' ')"
-            runtime="com.apple.CoreSimulator.SimRuntime.iOS-$(echo "$sdk" | tr . -)"
-            made=$(xcrun simctl create "iPhone 16" "iPhone 16" "$runtime" 2>&1 || true)
-            note "create" "$runtime -> $made"
+            # Still none: make one on this Xcode's iOS and ask once more.
+            xcrun simctl create "iPhone 16" "iPhone 16" "com.apple.CoreSimulator.SimRuntime.iOS-$(echo "$sdk" | tr . -)" || true
             simulator=$(pick)
-            note "after create" "picked: ${simulator:-none} | $(grep -v '^[[:space:]]*$' "$list" | tail -n 8)"
+            how="made for this run"
           fi
+          cat "$list"
           echo "simulator=$simulator" >> "$GITHUB_OUTPUT"
           if [ -z "$simulator" ]; then
             have=$(xcrun simctl list runtimes | grep -i "^iOS" | sed 's/ (.*//' | tr '\n' ',' || true)
             echo "::warning title=$MAC::This Xcode has no iPhone simulator it can use, so this Mac only compiles. Simulator systems installed: ${have:-none}"
             exit 0
           fi
+          echo "name=$(python3 tools/pick_simulator.py --sdk "$sdk" --name < "$list") ($how)" >> "$GITHUB_OUTPUT"
           xcrun simctl boot "$simulator" || true
           xcrun simctl bootstatus "$simulator" -b
           # The same clock and a full battery in every picture.
@@ -115,6 +115,7 @@ jobs:
         if: always()
         env:
           MAC: ${{ matrix.mac }}
+          USED: ${{ steps.pick.outputs.name }}
         run: |
           log="$RUNNER_TEMP/xcodebuild.log"
           xcode=$(xcodebuild -version | tr '\n' ' ')
@@ -128,11 +129,12 @@ jobs:
             fi
           fi
           pictures=$( (find "$RUNNER_TEMP/screens" -name '*.png' 2>/dev/null || true) | wc -l | tr -d ' ')
-          echo "::notice title=$MAC::$xcode| $tests| pictures: $pictures"
+          echo "::notice title=$MAC::$xcode| ${USED:-no simulator}| $tests| pictures: $pictures"
           {
             echo "### $MAC"
             echo
             echo "- $xcode"
+            echo "- ${USED:-no simulator}"
             echo "- $tests"
             echo "- pictures: $pictures"
           } >> "$GITHUB_STEP_SUMMARY"

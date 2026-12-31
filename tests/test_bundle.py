@@ -7,6 +7,7 @@ a page changed by hand, a file missing from the app, a Swift file the project do
     python -m unittest discover -s tests -v
 """
 import hashlib
+import io
 import json
 import os
 import re
@@ -235,6 +236,43 @@ class PickSimulatorTest(unittest.TestCase):
 
     def test_no_iphone_gives_nothing(self):
         self.assertEqual(pick_simulator.best(pick_simulator.simulators("{ platform:macOS, id:1, name:My Mac }")), "")
+
+    # What Xcode 16.4 listed on GitHub's macos-15 Mac, which also has Xcode 26 and its simulators.
+    SEVERAL_XCODES = """
+            { platform:iOS Simulator, arch:arm64, id:11111111-0000-0000-0000-000000000185, OS:18.5, name:iPhone 16 }
+            { platform:iOS Simulator, arch:arm64, id:22222222-0000-0000-0000-000000000185, OS:18.5, name:iPhone 16 Pro }
+            { platform:iOS Simulator, arch:arm64, id:33333333-0000-0000-0000-000000000186, OS:18.6, name:iPhone 16 }
+            { platform:iOS Simulator, arch:arm64, id:44444444-0000-0000-0000-000000002601, OS:26.0.1, name:iPhone 17 }
+            { platform:iOS Simulator, arch:arm64, id:55555555-0000-0000-0000-000000000262, OS:26.2, name:iPhone 17 }
+    """
+
+    def test_an_older_xcode_stays_on_the_ios_it_builds_for(self):
+        found = pick_simulator.simulators(self.SEVERAL_XCODES)
+        self.assertEqual(pick_simulator.best(found), "55555555-0000-0000-0000-000000000262")
+        self.assertEqual(pick_simulator.best(found, "18.5"), "11111111-0000-0000-0000-000000000185")
+        self.assertEqual(pick_simulator.best(found, "18.6"), "33333333-0000-0000-0000-000000000186")
+        # 26.0.1 is still iOS 26.0.
+        self.assertEqual(pick_simulator.best(found, "26.0"), "44444444-0000-0000-0000-000000002601")
+
+    def test_only_newer_simulators_are_better_than_none(self):
+        found = pick_simulator.simulators(self.SEVERAL_XCODES)
+        self.assertEqual(pick_simulator.best(found, "17.0"), "55555555-0000-0000-0000-000000000262")
+        self.assertEqual(pick_simulator.best(found, "not a version"), "55555555-0000-0000-0000-000000000262")
+
+    def test_the_command_prints_the_id_or_the_name(self):
+        def run(arguments, listing):
+            read, written = sys.stdin, sys.stdout
+            sys.stdin, sys.stdout = io.StringIO(listing), io.StringIO()
+            try:
+                code = pick_simulator.main(arguments)
+                return code, sys.stdout.getvalue().strip()
+            finally:
+                sys.stdin, sys.stdout = read, written
+
+        self.assertEqual(run(["--sdk", "18.5"], self.SEVERAL_XCODES), (0, "11111111-0000-0000-0000-000000000185"))
+        self.assertEqual(run(["--sdk", "18.5", "--name"], self.SEVERAL_XCODES), (0, "iPhone 16, iOS 18.5"))
+        self.assertEqual(run(["--name"], self.SEVERAL_XCODES), (0, "iPhone 17, iOS 26.2"))
+        self.assertEqual(run([], self.LISTING), (0, "AAAAAAAA-2222-3333-4444-555555555555"))
 
 
 class NothingPersonalTest(unittest.TestCase):
