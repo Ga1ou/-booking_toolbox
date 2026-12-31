@@ -1,0 +1,178 @@
+# Build the app on one of GitHub's Macs and use it on an iPhone simulator.
+# The tests open the app, tap each tool and press the buttons on its page
+# (BookingToolboxUITests), and check the rules about links (BookingToolboxTests).
+# Two Macs: macos-15 is a fixed version, macos-latest moves on when GitHub does,
+# so the app is tried with an older and a newer Xcode.
+#
+# The first time, a second job copies the pictures the tests took into docs/screens,
+# so the README can show the app. Delete that folder to have them taken again.
+name: iOS app
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    name: Build and test (${{ matrix.mac }})
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-15, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Pick an iPhone simulator
+        id: pick
+        run: |
+          xcodebuild -version
+          list="$RUNNER_TEMP/destinations.txt"
+          simulator=""
+          for attempt in 1 2 3; do
+            xcodebuild -project BookingToolbox.xcodeproj -scheme BookingToolbox -showdestinations > "$list" 2>&1 || true
+            simulator=$(python3 tools/pick_simulator.py < "$list" || true)
+            if [ -n "$simulator" ]; then break; fi
+            sleep 20
+          done
+          cat "$list"
+          if [ -z "$simulator" ]; then
+            echo "::error::No iPhone simulator to test on. xcodebuild said: $(grep -v '^[[:space:]]*$' "$list" | tail -n 4 | tr '\n' ' ')"
+            exit 1
+          fi
+          echo "simulator=$simulator" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$simulator" || true
+          xcrun simctl bootstatus "$simulator" -b
+          # The same clock and a full battery in every picture.
+          xcrun simctl status_bar "$simulator" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+
+      - name: Build the app and run its tests
+        env:
+          SIMULATOR: ${{ steps.pick.outputs.simulator }}
+          # xcodebuild hands this to the tests as SCREENSHOT_FOLDER.
+          TEST_RUNNER_SCREENSHOT_FOLDER: ${{ runner.temp }}/screens
+        run: |
+          mkdir -p "$RUNNER_TEMP/screens"
+          set -o pipefail
+          xcodebuild test \
+            -project BookingToolbox.xcodeproj \
+            -scheme BookingToolbox \
+            -destination "platform=iOS Simulator,id=$SIMULATOR" \
+            -resultBundlePath "$RUNNER_TEMP/BookingToolbox.xcresult" \
+            -retry-tests-on-failure -test-iterations 3 \
+            | tee "$RUNNER_TEMP/xcodebuild.log"
+
+      # The log itself can only be read after signing in to GitHub. These lines are
+      # shown on the run's page to everyone.
+      - name: Say what happened
+        if: always()
+        env:
+          MAC: ${{ matrix.mac }}
+        run: |
+          log="$RUNNER_TEMP/xcodebuild.log"
+          xcode=$(xcodebuild -version | tr '\n' ' ')
+          tests="no test results"
+          if [ -f "$log" ]; then
+            found=$(grep -A1 "Test Suite 'All tests'" "$log" | grep "Executed" | sed 's/^[[:space:]]*//' | tr '\n' ' ' || true)
+            if [ -n "$found" ]; then tests="$found"; fi
+          fi
+          pictures=$( (find "$RUNNER_TEMP/screens" -name '*.png' 2>/dev/null || true) | wc -l | tr -d ' ')
+          echo "::notice title=$MAC::$xcode| $tests| pictures: $pictures"
+          {
+            echo "### $MAC"
+            echo
+            echo "- $xcode"
+            echo "- $tests"
+            echo "- pictures: $pictures"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Show the errors
+        if: failure()
+        run: |
+          log="$RUNNER_TEMP/xcodebuild.log"
+          if [ ! -f "$log" ]; then exit 0; fi
+          grep -E "error:|XCTAssert|\*\* .* FAILED \*\*" "$log" | sed 's/^[[:space:]]*//' | awk '!seen[$0]++' | head -n 9 > "$RUNNER_TEMP/errors.txt" || true
+          while IFS= read -r line; do
+            echo "::error::$line"
+          done < "$RUNNER_TEMP/errors.txt"
+          {
+            echo
+            echo "The last lines of the build log:"
+            echo
+            echo '```'
+            tail -n 60 "$log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Make the pictures smaller
+        if: always()
+        run: |
+          for picture in "$RUNNER_TEMP"/screens/*.png; do
+            if [ -f "$picture" ]; then
+              sips --resampleHeight 1400 "$picture" > /dev/null
+            fi
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures-${{ matrix.mac }}
+          path: ${{ runner.temp }}/screens
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: results-${{ matrix.mac }}
+          path: ${{ runner.temp }}/BookingToolbox.xcresult
+          if-no-files-found: ignore
+
+  pictures:
+    name: Put the pictures in docs/screens
+    needs: simulator
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: See whether the pictures are already there
+        id: have
+        run: |
+          if ls docs/screens/*.png > /dev/null 2>&1; then
+            echo "The pictures are already in docs/screens."
+            echo "have=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "have=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.have.outputs.have == 'no'
+        with:
+          name: pictures-macos-15
+          path: ${{ runner.temp }}/pictures
+
+      - name: Commit them
+        if: steps.have.outputs.have == 'no'
+        run: |
+          mkdir -p docs/screens
+          cp "$RUNNER_TEMP"/pictures/*.png docs/screens/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screens
+          git commit -m "[docs]: Add pictures of the app from the iPhone simulator"
+          git push

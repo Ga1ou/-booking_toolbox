@@ -1,0 +1,30 @@
+# Run the tests in tests/ on every push to main and every pull request.
+# They need no Mac: the tool list, the copied pages (nothing changed by hand, nothing
+# missing), the Xcode project file (it knows every Swift file) and the app icon.
+# The app itself is built and used on an iPhone simulator by ios.yml.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # No "pip install": the tests use nothing but the Python standard library.
+      - name: Run the tests
+        run: python -m unittest discover -s tests -v

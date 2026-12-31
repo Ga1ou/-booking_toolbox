@@ -1,0 +1,7 @@
+# Keep line endings the same on every computer: Xcode and the build machine expect LF.
+* text=auto eol=lf
+*.png binary
+
+# The copied pages must stay byte for byte what tools/sync_web.py wrote,
+# or the checksums in BookingToolbox/Web/SOURCES.json stop matching.
+BookingToolbox/Web/** -text

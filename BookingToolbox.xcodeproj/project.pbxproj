@@ -1,0 +1,591 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		156BA3C581CB3B0EED70DAFF /* BookingToolboxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95FE6463762D2B1F09D781D6 /* BookingToolboxApp.swift */; };
+		8236B7CD54BE94B622444C76 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7869D54BF42EE282BAA798 /* HomeView.swift */; };
+		12DF9AA5322CFF63EAC2DC73 /* LinkPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAD484A277F409F36304BD74 /* LinkPolicy.swift */; };
+		6D0CC9FD1CF1F56C4D46A724 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF79ABAAB690C08DE51C251F /* Palette.swift */; };
+		4B31245A34D0D577FE68FE87 /* Tool.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC710C1FA390C9D6FEBFFC2E /* Tool.swift */; };
+		37278550481D17A54BCBA387 /* ToolPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8437AEE7285282FD5DDD4B29 /* ToolPage.swift */; };
+		3EE34D3D77A68DB7ADD594E7 /* BookingToolboxTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A50C84302393A70E107DEF /* BookingToolboxTests.swift */; };
+		D5B01ABEA6999F1E3F32AF72 /* BookingToolboxUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 362C9333B19EADC74772E866 /* BookingToolboxUITests.swift */; };
+		C0A7AFE018E11827B9A3EC5C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8F9E1A3500C2C1FC3170BE7D /* Assets.xcassets */; };
+		7FE1EBA23ACB648C6AD976C8 /* Tools.json in Resources */ = {isa = PBXBuildFile; fileRef = A6789CD7D52A85F81BA65770 /* Tools.json */; };
+		F2D216982222CF8D0AD0EB1B /* Web in Resources */ = {isa = PBXBuildFile; fileRef = 52E2AB4B87593607541BD30C /* Web */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D0FB59FC84F1DF5411F35BAB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 153D8A1E4629404FFC0A1343 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F6FF2EE8B70E26EA2DD6AD32;
+			remoteInfo = BookingToolbox;
+		};
+		B9C98FC8084334C3D152034E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 153D8A1E4629404FFC0A1343 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F6FF2EE8B70E26EA2DD6AD32;
+			remoteInfo = BookingToolbox;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0D803666A0C3BCEF49AB0C7C /* BookingToolbox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BookingToolbox.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3CA87971DD54F56696CC483 /* BookingToolboxTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BookingToolboxTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A170ABAB6AD2CE4F0428CD30 /* BookingToolboxUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BookingToolboxUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		95FE6463762D2B1F09D781D6 /* BookingToolboxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingToolboxApp.swift; sourceTree = "<group>"; };
+		7D7869D54BF42EE282BAA798 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		AAD484A277F409F36304BD74 /* LinkPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkPolicy.swift; sourceTree = "<group>"; };
+		AF79ABAAB690C08DE51C251F /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		FC710C1FA390C9D6FEBFFC2E /* Tool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tool.swift; sourceTree = "<group>"; };
+		8437AEE7285282FD5DDD4B29 /* ToolPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolPage.swift; sourceTree = "<group>"; };
+		27A50C84302393A70E107DEF /* BookingToolboxTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingToolboxTests.swift; sourceTree = "<group>"; };
+		362C9333B19EADC74772E866 /* BookingToolboxUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingToolboxUITests.swift; sourceTree = "<group>"; };
+		8F9E1A3500C2C1FC3170BE7D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A6789CD7D52A85F81BA65770 /* Tools.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Tools.json; sourceTree = "<group>"; };
+		52E2AB4B87593607541BD30C /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B0F6CF48FA89006A37E52014 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5B62154CC75BFC2539C82F09 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		601097817439F1517BCBAFB6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D9ED201DFE356A6B147DBD32 = {
+			isa = PBXGroup;
+			children = (
+				66F496A03CCA54883CD402E5 /* BookingToolbox */,
+				737FD3511A3F7EB611D4FF68 /* BookingToolboxTests */,
+				D51C0C953287BB2100E147B6 /* BookingToolboxUITests */,
+				94898561F6BE2D54C949C273 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		94898561F6BE2D54C949C273 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0D803666A0C3BCEF49AB0C7C /* BookingToolbox.app */,
+				F3CA87971DD54F56696CC483 /* BookingToolboxTests.xctest */,
+				A170ABAB6AD2CE4F0428CD30 /* BookingToolboxUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		66F496A03CCA54883CD402E5 /* BookingToolbox */ = {
+			isa = PBXGroup;
+			children = (
+				95FE6463762D2B1F09D781D6 /* BookingToolboxApp.swift */,
+				7D7869D54BF42EE282BAA798 /* HomeView.swift */,
+				AAD484A277F409F36304BD74 /* LinkPolicy.swift */,
+				AF79ABAAB690C08DE51C251F /* Palette.swift */,
+				FC710C1FA390C9D6FEBFFC2E /* Tool.swift */,
+				8437AEE7285282FD5DDD4B29 /* ToolPage.swift */,
+				8F9E1A3500C2C1FC3170BE7D /* Assets.xcassets */,
+				A6789CD7D52A85F81BA65770 /* Tools.json */,
+				52E2AB4B87593607541BD30C /* Web */,
+			);
+			path = BookingToolbox;
+			sourceTree = "<group>";
+		};
+		737FD3511A3F7EB611D4FF68 /* BookingToolboxTests */ = {
+			isa = PBXGroup;
+			children = (
+				27A50C84302393A70E107DEF /* BookingToolboxTests.swift */,
+			);
+			path = BookingToolboxTests;
+			sourceTree = "<group>";
+		};
+		D51C0C953287BB2100E147B6 /* BookingToolboxUITests */ = {
+			isa = PBXGroup;
+			children = (
+				362C9333B19EADC74772E866 /* BookingToolboxUITests.swift */,
+			);
+			path = BookingToolboxUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F6FF2EE8B70E26EA2DD6AD32 /* BookingToolbox */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AD9BF11C1F821B937B61EECC /* Build configuration list for PBXNativeTarget "BookingToolbox" */;
+			buildPhases = (
+				7F39992C8E990FF594664044 /* Sources */,
+				B0F6CF48FA89006A37E52014 /* Frameworks */,
+				9DD5126605922D4E83AFBA1A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BookingToolbox;
+			productName = BookingToolbox;
+			productReference = 0D803666A0C3BCEF49AB0C7C /* BookingToolbox.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B1EA0D45DEB53E00CA9D29FA /* BookingToolboxTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A57BB3F3DF29BEDB388631B0 /* Build configuration list for PBXNativeTarget "BookingToolboxTests" */;
+			buildPhases = (
+				9A93317C9F77721C7BA3C912 /* Sources */,
+				5B62154CC75BFC2539C82F09 /* Frameworks */,
+				98243DB5FB8B74542484742D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8465AAE3506E38E749D32D21 /* PBXTargetDependency */,
+			);
+			name = BookingToolboxTests;
+			productName = BookingToolboxTests;
+			productReference = F3CA87971DD54F56696CC483 /* BookingToolboxTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9AD8ED5A190F717EE38C272F /* BookingToolboxUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AF9B91EF088C59D84317C269 /* Build configuration list for PBXNativeTarget "BookingToolboxUITests" */;
+			buildPhases = (
+				DB9A0D816A2693B961D4A820 /* Sources */,
+				601097817439F1517BCBAFB6 /* Frameworks */,
+				5AE9EA337ACC4C9BA1616626 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				933058606658A82BA9AA6B03 /* PBXTargetDependency */,
+			);
+			name = BookingToolboxUITests;
+			productName = BookingToolboxUITests;
+			productReference = A170ABAB6AD2CE4F0428CD30 /* BookingToolboxUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		153D8A1E4629404FFC0A1343 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					F6FF2EE8B70E26EA2DD6AD32 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					B1EA0D45DEB53E00CA9D29FA = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = F6FF2EE8B70E26EA2DD6AD32;
+					};
+					9AD8ED5A190F717EE38C272F = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = F6FF2EE8B70E26EA2DD6AD32;
+					};
+				};
+			};
+			buildConfigurationList = A78483C2E22623B36E4D4B36 /* Build configuration list for PBXProject "BookingToolbox" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hant";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hant",
+				Base,
+			);
+			mainGroup = D9ED201DFE356A6B147DBD32;
+			productRefGroup = 94898561F6BE2D54C949C273 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F6FF2EE8B70E26EA2DD6AD32 /* BookingToolbox */,
+				B1EA0D45DEB53E00CA9D29FA /* BookingToolboxTests */,
+				9AD8ED5A190F717EE38C272F /* BookingToolboxUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9DD5126605922D4E83AFBA1A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0A7AFE018E11827B9A3EC5C /* Assets.xcassets in Resources */,
+				7FE1EBA23ACB648C6AD976C8 /* Tools.json in Resources */,
+				F2D216982222CF8D0AD0EB1B /* Web in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98243DB5FB8B74542484742D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5AE9EA337ACC4C9BA1616626 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7F39992C8E990FF594664044 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				156BA3C581CB3B0EED70DAFF /* BookingToolboxApp.swift in Sources */,
+				8236B7CD54BE94B622444C76 /* HomeView.swift in Sources */,
+				12DF9AA5322CFF63EAC2DC73 /* LinkPolicy.swift in Sources */,
+				6D0CC9FD1CF1F56C4D46A724 /* Palette.swift in Sources */,
+				4B31245A34D0D577FE68FE87 /* Tool.swift in Sources */,
+				37278550481D17A54BCBA387 /* ToolPage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9A93317C9F77721C7BA3C912 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3EE34D3D77A68DB7ADD594E7 /* BookingToolboxTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB9A0D816A2693B961D4A820 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D5B01ABEA6999F1E3F32AF72 /* BookingToolboxUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8465AAE3506E38E749D32D21 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F6FF2EE8B70E26EA2DD6AD32 /* BookingToolbox */;
+			targetProxy = D0FB59FC84F1DF5411F35BAB /* PBXContainerItemProxy */;
+		};
+		933058606658A82BA9AA6B03 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F6FF2EE8B70E26EA2DD6AD32 /* BookingToolbox */;
+			targetProxy = B9C98FC8084334C3D152034E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F6D56FBA85B449D1BE723694 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		305B823511D86740F95EA622 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		23107A8600C76DFD7B1AAD5B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "訂票訂位";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.ga1ou.BookingToolbox;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E823B7B774640A1ED6FC696F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "訂票訂位";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.ga1ou.BookingToolbox;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		093AA14DAABCB6980D773F8D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.ga1ou.BookingToolboxTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BookingToolbox.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BookingToolbox";
+			};
+			name = Debug;
+		};
+		8D473AD9ECEEEEE062B5232E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.ga1ou.BookingToolboxTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BookingToolbox.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BookingToolbox";
+			};
+			name = Release;
+		};
+		9EF4F943B50830ED4F533C73 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.ga1ou.BookingToolboxUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = BookingToolbox;
+			};
+			name = Debug;
+		};
+		995CA30A8BBD0EA9D6F28FED /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.ga1ou.BookingToolboxUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = BookingToolbox;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A78483C2E22623B36E4D4B36 /* Build configuration list for PBXProject "BookingToolbox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F6D56FBA85B449D1BE723694 /* Debug */,
+				305B823511D86740F95EA622 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AD9BF11C1F821B937B61EECC /* Build configuration list for PBXNativeTarget "BookingToolbox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				23107A8600C76DFD7B1AAD5B /* Debug */,
+				E823B7B774640A1ED6FC696F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A57BB3F3DF29BEDB388631B0 /* Build configuration list for PBXNativeTarget "BookingToolboxTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				093AA14DAABCB6980D773F8D /* Debug */,
+				8D473AD9ECEEEEE062B5232E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AF9B91EF088C59D84317C269 /* Build configuration list for PBXNativeTarget "BookingToolboxUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9EF4F943B50830ED4F533C73 /* Debug */,
+				995CA30A8BBD0EA9D6F28FED /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 153D8A1E4629404FFC0A1343 /* Project object */;
+}

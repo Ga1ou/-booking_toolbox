@@ -1,0 +1,20 @@
+[
+  {
+    "folder": "restaurant",
+    "repository": "book_restaurant",
+    "title": "訂餐廳",
+    "subtitle": "選餐廳、人數、日期和時間。拿一張小抄，打開訂位頁，或直接撥電話。"
+  },
+  {
+    "folder": "train",
+    "repository": "get_train_ticket",
+    "title": "台鐵訂票",
+    "subtitle": "選車站、星期和時段。算出現在訂得到的最晚一天，再打開台鐵訂票頁。"
+  },
+  {
+    "folder": "hsr",
+    "repository": "hsr_ticket",
+    "title": "高鐵訂票",
+    "subtitle": "選車站、日期、時間和張數。拿一張小抄，再打開高鐵訂票頁。"
+  }
+]

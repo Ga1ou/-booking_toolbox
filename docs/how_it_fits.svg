@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title id="title">三個手機版網頁怎麼變成一個 iPhone app</title>
+  <desc id="desc">左邊三個 repo 各有一個手機版網頁。tools/sync_web.py 把它們抄進中間的 app 專案。Mac 上的 Xcode 再把 app 裝進右邊的 iPhone。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6B655A"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" rx="18" fill="#F5F0E6"/>
+
+  <text x="118" y="34" text-anchor="middle" font-size="14" fill="#6B655A">三個 repo 的手機版網頁</text>
+  <g font-size="16" fill="#26231E">
+    <rect x="24" y="48" width="188" height="64" rx="12" fill="#FBF8F1" stroke="#EBE3D3" stroke-width="2"/>
+    <text x="118" y="76" text-anchor="middle" font-weight="600">訂餐廳</text>
+    <text x="118" y="98" text-anchor="middle" font-size="13" fill="#6B655A">book_restaurant</text>
+    <rect x="24" y="128" width="188" height="64" rx="12" fill="#FBF8F1" stroke="#EBE3D3" stroke-width="2"/>
+    <text x="118" y="156" text-anchor="middle" font-weight="600">台鐵訂票</text>
+    <text x="118" y="178" text-anchor="middle" font-size="13" fill="#6B655A">get_train_ticket</text>
+    <rect x="24" y="208" width="188" height="64" rx="12" fill="#FBF8F1" stroke="#EBE3D3" stroke-width="2"/>
+    <text x="118" y="236" text-anchor="middle" font-weight="600">高鐵訂票</text>
+    <text x="118" y="258" text-anchor="middle" font-size="13" fill="#6B655A">hsr_ticket</text>
+  </g>
+
+  <line x1="222" y1="160" x2="296" y2="160" stroke="#6B655A" stroke-width="2" marker-end="url(#tip)"/>
+  <text x="259" y="144" text-anchor="middle" font-size="13" fill="#6B655A">抄一份</text>
+  <text x="259" y="184" text-anchor="middle" font-size="12" fill="#6B655A">sync_web.py</text>
+
+  <text x="402" y="34" text-anchor="middle" font-size="14" fill="#6B655A">這個 repo</text>
+  <rect x="306" y="48" width="192" height="224" rx="14" fill="#B04F2C"/>
+  <text x="402" y="84" text-anchor="middle" font-size="19" font-weight="700" fill="#F5F0E6">訂票訂位 app</text>
+  <g font-size="14" fill="#26231E">
+    <rect x="324" y="102" width="156" height="40" rx="9" fill="#F5F0E6"/>
+    <text x="402" y="127" text-anchor="middle">首頁：三個工具</text>
+    <rect x="324" y="152" width="156" height="40" rx="9" fill="#F5F0E6"/>
+    <text x="402" y="177" text-anchor="middle">三個網頁放在裡面</text>
+    <rect x="324" y="202" width="156" height="40" rx="9" fill="#F5F0E6"/>
+    <text x="402" y="227" text-anchor="middle">連結交給 Safari</text>
+  </g>
+
+  <line x1="508" y1="160" x2="582" y2="160" stroke="#6B655A" stroke-width="2" marker-end="url(#tip)"/>
+  <text x="545" y="144" text-anchor="middle" font-size="13" fill="#6B655A">裝進去</text>
+  <text x="545" y="184" text-anchor="middle" font-size="12" fill="#6B655A">Mac 的 Xcode</text>
+
+  <text x="664" y="34" text-anchor="middle" font-size="14" fill="#6B655A">你的 iPhone</text>
+  <rect x="604" y="48" width="120" height="224" rx="22" fill="#26231E"/>
+  <rect x="613" y="60" width="102" height="200" rx="13" fill="#F5F0E6"/>
+  <rect x="634" y="96" width="60" height="60" rx="14" fill="#B04F2C"/>
+  <rect x="646" y="116" width="36" height="20" rx="4" fill="#F5F0E6" transform="rotate(-12 664 126)"/>
+  <text x="664" y="178" text-anchor="middle" font-size="14" fill="#26231E">訂票訂位</text>
+
+  <text x="380" y="308" text-anchor="middle" font-size="14" fill="#26231E">app 打開不用連網。訂票、訂位的網頁在 Safari 打開，最後送出由你自己按。</text>
+</svg>

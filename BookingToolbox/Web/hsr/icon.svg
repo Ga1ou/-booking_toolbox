@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">高鐵訂票小幫手</title>
+  <!-- The picture phones show on the home screen: the long nose of a high speed train, seen
+       from the side. It stays inside the middle of the square, so a round mask cuts nothing off. -->
+  <rect width="512" height="512" fill="#B04F2C"/>
+  <path d="M92 196 H268 Q390 204 420 284 Q424 316 392 316 H92 Z" fill="#FBF8F1"/>
+  <path d="M92 222 H262 Q318 228 346 262 H92 Z" fill="#26231E"/>
+  <rect x="92" y="286" width="316" height="10" fill="#B04F2C"/>
+  <path d="M84 350 H428" fill="none" stroke="#FBF8F1" stroke-width="12" stroke-linecap="round"/>
+</svg>

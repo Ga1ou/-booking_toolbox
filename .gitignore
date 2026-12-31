@@ -1,0 +1,10 @@
+# What Xcode writes for one person on one Mac
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcresult
+.DS_Store
+
+# Python
+__pycache__/
