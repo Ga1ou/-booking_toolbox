@@ -164,7 +164,7 @@ python -m unittest discover -s tests -v
 | `BookingToolboxTests` | 工具清單有三個、每個工具的網頁都在 app 裡、連結的規則 |
 | `BookingToolboxUITests` | 打開 app，首頁有三個工具；點進每個工具，按「下一步」看到小抄，按「上一步」回來 |
 
-流程用兩台 Mac，一台 Xcode 比較舊，一台比較新。哪一台的 Xcode 找不到能用的 iPhone 模擬器，那一台就只編譯、不跑測試，並在執行結果的頁面上寫明。
+流程用兩台 Mac，一台 Xcode 比較舊，一台比較新。每一台都挑「這版 Xcode 對應的 iOS」的 iPhone 模擬器來跑，所以舊的那台順便測到舊一版的 iOS。用了哪一台模擬器，會寫在執行結果的頁面上。哪一台的 Xcode 真的找不到能用的模擬器，那一台就只編譯、不跑測試，也會寫明。
 
 `docs/screens` 的截圖是 UI 測試跑的時候拍的。那個資料夾是空的時候，流程會把截圖放進去。想重拍就刪掉資料夾再 push。
 
@@ -176,20 +176,29 @@ python -m unittest discover -s tests -v
 
 實際驗證過的：
 
-- GitHub 的雲端 Mac（Xcode 26.6）編譯通過，並在 iPhone 模擬器上跑完兩組測試，都通過：`BookingToolboxTests` 9 個、`BookingToolboxUITests` 5 個。
-- 另一台雲端 Mac（Xcode 16.4）編譯通過。那台沒有跑測試，見下面。
-- 上面三張截圖和 `docs/screens` 裡的另外四張，是同一次測試在模擬器上拍的，七張都逐張看過：字、圖示和按鈕都有顯示，版面沒有跑掉。
+- GitHub 的兩台雲端 Mac 都編譯通過，並在 iPhone 模擬器上跑完兩組測試，都通過：`BookingToolboxTests` 9 個、`BookingToolboxUITests` 5 個。
+
+  | Xcode | 模擬器 | 結果 |
+  | --- | --- | --- |
+  | 26.6 | iPhone 17，iOS 26.5 | 14 個測試通過 |
+  | 16.4 | iPhone 16，iOS 18.5 | 14 個測試通過 |
+
+- 上面三張截圖和 `docs/screens` 裡的另外四張，是 Xcode 26.6 那台在同一次測試拍的，七張都逐張看過：字、圖示和按鈕都有顯示，版面沒有跑掉。
 - UI 測試做的事：打開 app，首頁有三個工具；每個工具都點進去，按「下一步」看到小抄，再按「上一步」回到第一步。小抄只有網頁自己的程式能顯示，所以這代表放在 app 裡的網頁有載入，程式也有執行。
-- `python -m unittest discover -s tests` 的 25 個測試在 Windows 和 GitHub 上都通過。
+- `python -m unittest discover -s tests` 的 28 個測試在 Windows 和 GitHub 上都通過。
 - 放進 app 的三個網頁，本身在各自的 repo 用手機大小的瀏覽器畫面點過（見各 repo 的 README）。
 
 還沒驗證的：
 
 - 還沒有在真的 iPhone 上裝過。上面的安裝步驟是照 Apple 的文件寫的。
-- 測試只在 Xcode 26.6 的模擬器上跑過。Xcode 16.4 那台 Mac 只確認編譯得過：它裝了 iOS 18.5 和 18.6 的模擬器系統，但 Xcode 沒有列出可以用的 iPhone 模擬器，原因還沒查。
 - 「訂票頁交給 Safari 打開」只測了規則，模擬器上沒有真的按，因為不想讓自動測試去連訂票網站。
 - 在 app 裡按「複製」、撥電話、用 LINE 打開連結，還沒在真的 iPhone 上試過。
 - 7 天到期後重裝，選過的條件會不會留著，還沒試過。
+
+查過的問題：
+
+- Xcode 16.4 那台 Mac 一開始沒有跑測試，只編譯。原因：那台 Mac 剛啟動的頭一分鐘，Xcode 列不出任何模擬器，雖然模擬器都裝著；用過一次 `simctl`（Xcode 附的模擬器管理指令）之後就全部列得出來。流程現在先用一次 `simctl` 再挑模擬器，改完後第一次就列得出來，那台也照常跑測試了。
+- 同一台 Mac 裝了好幾版 Xcode 時，舊版 Xcode 也會列出新版 iOS 的模擬器。所以挑模擬器的規則改成：不挑比這版 Xcode 對應的 iOS 更新的。
 
 已知限制：
 
