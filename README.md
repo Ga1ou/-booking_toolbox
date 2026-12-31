@@ -16,6 +16,14 @@ An iPhone app that puts three small booking helpers behind one icon. It is open 
 
 不想裝 app 的話，三個工具都有手機版網頁，用瀏覽器打開就能用：[訂餐廳](https://ga1ou.github.io/book_restaurant/)、[台鐵](https://ga1ou.github.io/get_train_ticket/)、[高鐵](https://ga1ou.github.io/hsr_ticket/)。app 裡面放的就是這三個網頁。
 
+<p>
+  <img src="docs/screens/1-home.png" width="31%" alt="app 的首頁，列出訂餐廳、台鐵訂票、高鐵訂票三個工具">
+  <img src="docs/screens/2-restaurant.png" width="31%" alt="點進訂餐廳：選餐廳、人數、日期和時間">
+  <img src="docs/screens/2-restaurant-sheet.png" width="31%" alt="按下一步後的訂位小抄，最下面是打開訂位頁的按鈕">
+</p>
+
+左到右：首頁、點進「訂餐廳」、按「下一步」後的小抄。這三張是 GitHub 的雲端 Mac 在 iPhone 模擬器上自動拍的，不是手繪的示意圖。台鐵和高鐵的畫面在 [docs/screens](docs/screens)。
+
 ## 這個 app 和手機版網頁差在哪
 
 | | 手機版網頁 | 這個 app |
@@ -156,6 +164,10 @@ python -m unittest discover -s tests -v
 | `BookingToolboxTests` | 工具清單有三個、每個工具的網頁都在 app 裡、連結的規則 |
 | `BookingToolboxUITests` | 打開 app，首頁有三個工具；點進每個工具，按「下一步」看到小抄，按「上一步」回來 |
 
+流程用兩台 Mac，一台 Xcode 比較舊，一台比較新。哪一台的 Xcode 找不到能用的 iPhone 模擬器，那一台就只編譯、不跑測試，並在執行結果的頁面上寫明。
+
+`docs/screens` 的截圖是 UI 測試跑的時候拍的。那個資料夾是空的時候，流程會把截圖放進去。想重拍就刪掉資料夾再 push。
+
 在自己的 Mac 上也可以跑：Xcode 選單 **Product → Test**。
 
 ## 現況與已知限制
@@ -165,6 +177,8 @@ python -m unittest discover -s tests -v
 實際驗證過的：
 
 - GitHub 的雲端 Mac（Xcode 26.6）編譯通過，並在 iPhone 模擬器上跑完兩組測試，都通過：`BookingToolboxTests` 9 個、`BookingToolboxUITests` 5 個。
+- 另一台雲端 Mac（Xcode 16.4）編譯通過。那台沒有跑測試，見下面。
+- 上面三張截圖和 `docs/screens` 裡的另外四張，是同一次測試在模擬器上拍的，七張都逐張看過：字、圖示和按鈕都有顯示，版面沒有跑掉。
 - UI 測試做的事：打開 app，首頁有三個工具；每個工具都點進去，按「下一步」看到小抄，再按「上一步」回到第一步。小抄只有網頁自己的程式能顯示，所以這代表放在 app 裡的網頁有載入，程式也有執行。
 - `python -m unittest discover -s tests` 的 25 個測試在 Windows 和 GitHub 上都通過。
 - 放進 app 的三個網頁，本身在各自的 repo 用手機大小的瀏覽器畫面點過（見各 repo 的 README）。
@@ -172,7 +186,7 @@ python -m unittest discover -s tests -v
 還沒驗證的：
 
 - 還沒有在真的 iPhone 上裝過。上面的安裝步驟是照 Apple 的文件寫的。
-- 比 Xcode 26 舊的版本還沒有編譯結果。GitHub 上 Xcode 16.4 那台 Mac 沒有它能用的 iPhone 模擬器。
+- 測試只在 Xcode 26.6 的模擬器上跑過。Xcode 16.4 那台 Mac 只確認編譯得過：它裝了 iOS 18.5 和 18.6 的模擬器系統，但 Xcode 沒有列出可以用的 iPhone 模擬器，原因還沒查。
 - 「訂票頁交給 Safari 打開」只測了規則，模擬器上沒有真的按，因為不想讓自動測試去連訂票網站。
 - 在 app 裡按「複製」、撥電話、用 LINE 打開連結，還沒在真的 iPhone 上試過。
 - 7 天到期後重裝，選過的條件會不會留著，還沒試過。
@@ -180,6 +194,7 @@ python -m unittest discover -s tests -v
 已知限制：
 
 - 只有 iPhone 的直向畫面。
+- 小抄上寫「會開在新的分頁，要再看小抄，切回這一頁」。在 app 裡，訂票頁是交給 Safari 打開，要再看小抄是切回 app。這句是網頁原本的文字，app 沒有改它。
 - 沒有通知。台鐵的開賣時間到了不會提醒。
 - 工具的網頁更新後，要重新抄一次並重新安裝，app 才會是新的。
 
