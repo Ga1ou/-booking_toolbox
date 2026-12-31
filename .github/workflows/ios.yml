@@ -43,14 +43,34 @@ jobs:
         run: |
           xcodebuild -version
           list="$RUNNER_TEMP/destinations.txt"
+          pick() {
+            xcodebuild -project BookingToolbox.xcodeproj -scheme BookingToolbox -showdestinations > "$list" 2>&1 || true
+            python3 tools/pick_simulator.py < "$list" || true
+          }
+          note() {
+            echo "::notice title=$MAC $1::$(printf '%s' "$2" | tr '\n' '|' | cut -c1-900)"
+          }
           simulator=""
           for attempt in 1 2 3; do
-            xcodebuild -project BookingToolbox.xcodeproj -scheme BookingToolbox -showdestinations > "$list" 2>&1 || true
-            simulator=$(python3 tools/pick_simulator.py < "$list" || true)
+            simulator=$(pick)
             if [ -n "$simulator" ]; then break; fi
             sleep 20
           done
           cat "$list"
+          if [ -z "$simulator" ]; then
+            # Find out why, where it can be read without the log, then try making a simulator
+            # on the iOS this Xcode was built for.
+            sdk=$(xcodebuild -version -sdk iphonesimulator SDKVersion 2>/dev/null || true)
+            note "destinations" "$(grep -v '^[[:space:]]*$' "$list" | tail -n 12)"
+            note "runtimes" "$(xcrun simctl list runtimes 2>&1 | grep -i ios)"
+            note "devices" "$(xcrun simctl list devices available 2>&1 | grep -E '^-- |iPhone' | cut -c1-48 | head -n 40)"
+            note "sdk" "$sdk | $(xcode-select -p) | $(ls /Applications | grep -i xcode | tr '\n' ' ')"
+            runtime="com.apple.CoreSimulator.SimRuntime.iOS-$(echo "$sdk" | tr . -)"
+            made=$(xcrun simctl create "iPhone 16" "iPhone 16" "$runtime" 2>&1 || true)
+            note "create" "$runtime -> $made"
+            simulator=$(pick)
+            note "after create" "picked: ${simulator:-none} | $(grep -v '^[[:space:]]*$' "$list" | tail -n 8)"
+          fi
           echo "simulator=$simulator" >> "$GITHUB_OUTPUT"
           if [ -z "$simulator" ]; then
             have=$(xcrun simctl list runtimes | grep -i "^iOS" | sed 's/ (.*//' | tr '\n' ',' || true)
